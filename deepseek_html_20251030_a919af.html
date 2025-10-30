@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobasta Rental Medan - Sewa Mobil Terpercaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e429f;
+            --secondary: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 86, 219, 0.8), rgba(30, 66, 159, 0.8)), url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            background-color: #e69008;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        /* Vehicle Grid */
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .vehicle-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vehicle-image {
+            height: 200px;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .vehicle-image i {
+            font-size: 4rem;
+        }
+        
+        .vehicle-info {
+            padding: 1.5rem;
+        }
+        
+        .vehicle-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .vehicle-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+        
+        .vehicle-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .vehicle-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .vehicle-features i {
+            color: var(--secondary);
+        }
+        
+        .book-button {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .book-button:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            height: 300px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .about-image i {
+            font-size: 5rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .contact-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item i {
+            font-size: 1.2rem;
+            width: 30px;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .submit-button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-button:hover {
+            background-color: #e69008;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-content, .footer-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .vehicle-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            section {
+                padding: 2.5rem 0;
+            }
+            
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Hobasta Rental Medan</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#vehicles">Kendaraan</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Sewa Mobil Terpercaya di Medan</h2>
+            <p>Nikmati perjalanan Anda dengan armada terbaik dan harga terjangkau. Layanan rental mobil berkualitas dengan berbagai pilihan kendaraan.</p>
+            <a href="#vehicles" class="cta-button">Lihat Kendaraan</a>
+        </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section id="vehicles">
+        <div class="container">
+            <div class="section-title">
+                <h2>Daftar Kendaraan</h2>
+            </div>
+            <div class="vehicle-grid" id="vehicle-list">
+                <!-- Vehicle cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Kami</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hobasta Rental Medan adalah penyedia jasa rental mobil terpercaya di kota Medan. Kami telah melayani berbagai kebutuhan transportasi baik untuk keperluan pribadi, keluarga, maupun bisnis.</p>
+                    <p>Dengan pengalaman bertahun-tahun di industri rental mobil, kami berkomitmen untuk memberikan pelayanan terbaik dengan armada kendaraan yang terawat dan kondisi prima.</p>
+                    <p>Kami memahami bahwa setiap pelanggan memiliki kebutuhan yang berbeda, oleh karena itu kami menyediakan berbagai jenis kendaraan dengan harga yang kompetitif.</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-car-side"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Informasi Kontak</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Medan, Sumatera Utara</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>0822-1025-3788 (WhatsApp)</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@hobastarental.com</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Form Pemesanan</h3>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Nomor Telepon</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicle">Kendaraan yang Dipilih</label>
+                            <select id="vehicle" class="form-control" required>
+                                <option value="">Pilih Kendaraan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Tanggal Sewa</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">Durasi Sewa (Hari)</label>
+                            <input type="number" id="duration" class="form-control" min="1" required>
+                        </div>
+                        <button type="submit" class="submit-button">Kirim Pemesanan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Hobasta Rental Medan</h3>
+                    <p>Penyedia jasa rental mobil terpercaya di Medan dengan berbagai pilihan kendaraan dan harga terjangkau.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#vehicles">Kendaraan</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Medan, Sumatera Utara</li>
+                        <li><i class="fas fa-phone"></i> 0822-1025-3788</li>
+                        <li><i class="fas fa-envelope"></i> info@hobastarental.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Hobasta Rental Medan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6282210253788?text=Halo%20Hobasta%20Rental%20Medan,%20saya%20ingin%20bertanya%20tentang%20layanan%20rental%20mobil" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Vehicle data from the price list
+        const vehicles = [
+            { 
+                name: "HACE PREMIER TISBAT", 
+                price: "1.100.000", 
+                type: "MPV", 
+                transmission: "Manual/Matic",
+                seats: "7 Seater",
+                icon: "fas fa-van-shuttle"
+            },
+            { 
+                name: "AVANZA ALL NEW", 
+                price: "350.000 - 400.000", 
+                type: "MPV", 
+                transmission: "Manual/Matic",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "HACE COMMUTER 14 SEAT", 
+                price: "950.000", 
+                type: "Minibus", 
+                transmission: "Manual",
+                seats: "14 Seater",
+                icon: "fas fa-bus"
+            },
+            { 
+                name: "CALYA ALL NEW", 
+                price: "300.000", 
+                type: "MPV", 
+                transmission: "Manual/Matic",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "RENDER/MATHC", 
+                price: "500.000 - 550.000", 
+                type: "SUV", 
+                transmission: "Matic",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "AGYA ALL NEW", 
+                price: "300.000 - 350.000", 
+                type: "City Car", 
+                transmission: "Manual/Matic",
+                seats: "5 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "MARUEL/MATHC", 
+                price: "400.000 - 450.000", 
+                type: "SUV", 
+                transmission: "Matic",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "RUEN GR", 
+                price: "400.000 - 450.000", 
+                type: "MPV", 
+                transmission: "Manual/Matic",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "AVANZA GRAND", 
+                price: "300.000 - 350.000", 
+                type: "MPV", 
+                transmission: "Manual",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "BRIS CITY", 
+                price: "450.000", 
+                type: "City Car", 
+                transmission: "Manual/Matic",
+                seats: "5 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "WULING", 
+                price: "350.000", 
+                type: "MPV", 
+                transmission: "Manual",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "FORTUNER GR & GLD", 
+                price: "650.000 - 850.000", 
+                type: "SUV", 
+                transmission: "Matic",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            },
+            { 
+                name: "LIVINA", 
+                price: "350.000", 
+                type: "MPV", 
+                transmission: "Manual",
+                seats: "7 Seater",
+                icon: "fas fa-car"
+            }
+        ];
+
+        // Populate vehicle list
+        const vehicleList = document.getElementById('vehicle-list');
+        const vehicleSelect = document.getElementById('vehicle');
+        
+        vehicles.forEach(vehicle => {
+            // Create vehicle card
+            const card = document.createElement('div');
+            card.className = 'vehicle-card';
+            card.innerHTML = `
+                <div class="vehicle-image">
+                    <i class="${vehicle.icon}"></i>
+                </div>
+                <div class="vehicle-info">
+                    <h3 class="vehicle-name">${vehicle.name}</h3>
+                    <div class="vehicle-price">Rp ${vehicle.price} / Hari</div>
+                    <ul class="vehicle-features">
+                        <li><i class="fas fa-car"></i> ${vehicle.type}</li>
+                        <li><i class="fas fa-cog"></i> ${vehicle.transmission}</li>
+                        <li><i class="fas fa-users"></i> ${vehicle.seats}</li>
+                    </ul>
+                    <button class="book-button" data-vehicle="${vehicle.name}">Pesan Sekarang</button>
+                </div>
+            `;
+            vehicleList.appendChild(card);
+            
+            // Add to select dropdown
+            const option = document.createElement('option');
+            option.value = vehicle.name;
+            option.textContent = `${vehicle.name} - Rp ${vehicle.price}/Hari`;
+            vehicleSelect.appendChild(option);
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const nav = document.querySelector('nav ul');
+        
+        mobileMenu.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Booking form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const vehicle = document.getElementById('vehicle').value;
+            const date = document.getElementById('date').value;
+            const duration = document.getElementById('duration').value;
+            
+            // Format date
+            const formattedDate = new Date(date).toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Create WhatsApp message
+            const message = `Halo Hobasta Rental Medan, saya ${name} ingin memesan kendaraan dengan detail sebagai berikut:%0A%0A- Nama: ${name}%0A- No. Telepon: ${phone}%0A- Kendaraan: ${vehicle}%0A- Tanggal Sewa: ${formattedDate}%0A- Durasi: ${duration} Hari%0A%0ASaya tertarik dengan penawaran ini, mohon informasinya lebih lanjut.`;
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/6282210253788?text=${message}`, '_blank');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Book button click handlers
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('book-button')) {
+                const vehicleName = e.target.getAttribute('data-vehicle');
+                document.getElementById('vehicle').value = vehicleName;
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (window.innerWidth <= 768) {
+                    nav.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
